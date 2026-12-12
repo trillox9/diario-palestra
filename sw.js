@@ -1,8 +1,8 @@
-const VERSION = "fc289751c2239324";
+const VERSION = "38c677fa9a59e9f1";
 const ROOT = new URL('./', self.location.href);
 const PREFIX = 'diario-shell-' + ROOT.pathname + '-';
 const CACHE = PREFIX + VERSION;
-const ASSETS = ["assets/index-BTJxBg8R.js","assets/index-X4xgAadS.css","icon-192.png","icon-512.png","icon-maskable.png","icon.svg","index.html","manifest.webmanifest"].map(path => new URL(path, ROOT).href);
+const ASSETS = ["assets/index-Bu5aq9WW.js","assets/index-CLySppIE.css","icon-192.png","icon-512.png","icon-maskable.png","icon.svg","index.html","manifest.webmanifest"].map(path => new URL(path, ROOT).href);
 self.addEventListener('install', event => {
   // Fail the install if any asset is missing. The previous working app survives.
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
