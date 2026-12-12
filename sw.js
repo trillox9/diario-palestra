@@ -1,11 +1,14 @@
-const VERSION = "38c677fa9a59e9f1";
+const VERSION = "c173d4efa256f686";
 const ROOT = new URL('./', self.location.href);
 const PREFIX = 'diario-shell-' + ROOT.pathname + '-';
 const CACHE = PREFIX + VERSION;
 const ASSETS = ["assets/index-Bu5aq9WW.js","assets/index-CLySppIE.css","icon-192.png","icon-512.png","icon-maskable.png","icon.svg","index.html","manifest.webmanifest"].map(path => new URL(path, ROOT).href);
 self.addEventListener('install', event => {
   // Fail the install if any asset is missing. The previous working app survives.
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
+  // Bypass the browser's HTTP cache on installation so a fresh worker never
+  // reuses the previous index.html with references to old JS and CSS.
+  const requests = ASSETS.map(url => new Request(url, { cache: 'reload' }));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(requests)));
 });
 self.addEventListener('message', event => {
   if (event.data === 'activate-update' && event.source?.url === new URL('aggiorna.html', ROOT).href) {
