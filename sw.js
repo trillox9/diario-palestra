@@ -1,8 +1,8 @@
-const VERSION = "c173d4efa256f686";
+const VERSION = "5ed65ec3f3bbdd5c";
 const ROOT = new URL('./', self.location.href);
 const PREFIX = 'diario-shell-' + ROOT.pathname + '-';
 const CACHE = PREFIX + VERSION;
-const ASSETS = ["assets/index-Bu5aq9WW.js","assets/index-CLySppIE.css","icon-192.png","icon-512.png","icon-maskable.png","icon.svg","index.html","manifest.webmanifest"].map(path => new URL(path, ROOT).href);
+const ASSETS = ["assets/dm-sans-LICENSE.txt","assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","assets/index-CO1bJvcL.js","assets/index-n1NGNHoo.css","icon-192.png","icon-512.png","icon-maskable.png","icon.svg","index.html","manifest.webmanifest"].map(path => new URL(path, ROOT).href);
 self.addEventListener('install', event => {
   // Fail the install if any asset is missing. The previous working app survives.
   // Bypass the browser's HTTP cache on installation so a fresh worker never

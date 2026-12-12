@@ -3,14 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-    <meta name="theme-color" content="#101a23" />
+    <meta name="theme-color" content="#101211" />
+    <script>
+      try {
+        if (localStorage.getItem('diario-theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.querySelector('meta[name=theme-color]').content = '#f4f6f1';
+        }
+      } catch {}
+    </script>
     <meta name="description" content="Il tuo diario di allenamento, anche senza connessione." />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <title>Diario palestra</title>
-    <script type="module" crossorigin src="./assets/index-Bu5aq9WW.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CLySppIE.css">
+    <script type="module" crossorigin src="./assets/index-CO1bJvcL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-n1NGNHoo.css">
   </head>
   <body><div id="root"></div></body>
 </html>
